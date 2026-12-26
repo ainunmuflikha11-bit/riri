@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HAPPY ANNIVERSARY SAYANG 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#f7d6dc;
+  font-family:'Fredoka',sans-serif;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+.page{
+  display:none;
+  width:100%;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  text-align:center;
+}
+
+.page.active{
+  display:flex;
+}
+
+.card{
+  max-width:420px;
+  width:100%;
+}
+
+.title{
+  font-family:'Baloo 2',cursive;
+  color:#a62d58;
+  font-size:2rem;
+  margin-bottom:15px;
+  line-height:1.3;
+}
+
+.text{
+  color:#b15f7b;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.btn{
+  background:#980038;
+  color:white;
+  border:none;
+  padding:14px 35px;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:'Fredoka',sans-serif;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+.calendar-img{
+  width:260px;
+  display:block;
+  margin:0 auto 20px;
+  animation:float 3s infinite ease-in-out;
+}
+
+.character-img{
+  width:180px;
+  display:block;
+  margin:0 auto 20px;
+  animation:float 3s infinite ease-in-out;
+}
+
+.envelope-img{
+  width:220px;
+  display:block;
+  margin:0 auto 20px;
+  animation:float 3s infinite ease-in-out;
+}
+
+/* PHOTO SLIDER */
+
+.gallery{
+  display:flex;
+  gap:15px;
+  width:100%;
+  max-width:380px;
+  margin:0 auto 20px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+.gallery::-webkit-scrollbar{
+  display:none;
+}
+
+.gallery img{
+  flex:0 0 100%;
+  width:100%;
+  height:auto;
+  aspect-ratio:3 / 4;
+  object-fit:cover;
+  object-position:center;
+  border-radius:20px;
+  scroll-snap-align:center;
+}
+
+/* LETTER */
+
+.letter{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  text-align:left;
+  max-height:300px;
+  overflow:auto;
+  color:#8c4a65;
+  line-height:2;
+}
+
+.hearts{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+
+.heart{
+  position:absolute;
+  animation:fall linear forwards;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+@keyframes fall{
+  from{
+    transform:translateY(-50px);
+    opacity:1;
+  }
+
+  to{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+}
+
+.birthday-letter{
+  width:100%;
+  max-width:700px;
+  padding:20px;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.final-title{
+  font-family:'Baloo 2',cursive;
+  font-size:2rem;
+  line-height:1.4;
+  color:#a62d58;
+  margin-bottom:30px;
+}
+
+.letter-content{
+  background:white;
+  border-left:4px solid #d67c9d;
+  padding:20px;
+  border-radius:15px;
+  text-align:left;
+}
+
+#typing-text{
+  white-space:pre-line;
+  font-size:1rem;
+  line-height:2;
+  color:#8c4a65;
+}
+
+.cursor{
+  animation:blink .8s infinite;
+}
+
+@keyframes blink{
+  50%{
+    opacity:0;
+  }
+}
+
+/* PASSWORD */
+
+.password-title{
+  font-family:'Baloo 2',cursive;
+  color:#a62d58;
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.password-input{
+  width:210px;
+  padding:13px;
+  border:2px solid #d67c9d;
+  border-radius:15px;
+  background:white;
+  color:#980038;
+  font-family:'Fredoka',sans-serif;
+  font-size:23px;
+  font-weight:600;
+  text-align:center;
+  letter-spacing:8px;
+  outline:none;
+  margin:15px 0;
+}
+
+.password-input:focus{
+  border-color:#980038;
+}
+
+.password-error{
+  color:#c62855;
+  font-size:13px;
+  min-height:20px;
+  margin-bottom:10px;
+}
+
+/* MUSIC BUTTON */
+
+.music-control{
+  position:fixed;
+  top:18px;
+  right:18px;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:50%;
+  background:#980038;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+  transition:.3s;
+}
+
+.music-control:hover{
+  transform:scale(1.1);
+}
+
+.music-control.playing{
+  animation:musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse{
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.08);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+/* GALLERY INDICATOR */
+
+.gallery-hint{
+  font-size:12px;
+  color:#b15f7b;
+  margin-top:-8px;
+  margin-bottom:18px;
+}
+
+@media(max-width:480px){
+
+  .gallery{
+    width:100%;
+    gap:12px;
+  }
+
+  .gallery img{
+    aspect-ratio:3 / 4;
+    border-radius:18px;
+  }
+
+  .final-title{
+    font-size:1.7rem;
+  }
+
+  .birthday-letter{
+    padding:10px;
+  }
+
+  #typing-text{
+    font-size:14px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= MUSIC ================= -->
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="musiK.mp3" type="audio/mpeg">
+</audio>
+
+<button
+  id="musicButton"
+  class="music-control"
+  onclick="toggleMusic()">
+  🔇
+</button>
+
+<div class="hearts"></div>
+
+
+<!-- ================= PAGE 0 : PASSWORD ================= -->
+
+<div class="page active">
+
+  <div class="card">
+
+    <img src="icon1.gif" class="calendar-img">
+
+    <h1 class="password-title">
+      Haii Sayanggg! 💗
+    </h1>
+
+    <p class="text">
+      Masukkan password terlebih dahulu yaa!
+    </p>
+
+    <input
+      type="password"
+      id="passwordInput"
+      class="password-input"
+      placeholder="••••••"
+      maxlength="6"
+      inputmode="numeric"
+      autocomplete="off"
+    >
+
+    <p class="password-error" id="passwordError"></p>
+
+    <button class="btn" onclick="checkPassword()">
+      Unlock ♡
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 1 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="box.gif" class="calendar-img">
+
+    <button class="btn" onclick="startExperience()">
+      open &lt;3
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="kalender.png" class="calendar-img">
+
+    <h1 class="title">
+      Happy 1st Anniversary Sayangg!!
+    </h1>
+
+    <p class="text">
+      There's more waiting... click to find out ♡
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      tap &lt;3
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 3 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="icon4.gif" class="character-img">
+
+    <p class="text">
+      Thank you for every smile,
+      every laugh,
+      and every moment together.
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      ♡
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 4 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="icon5.gif" class="character-img">
+
+    <h1 class="title">
+      365 Harii!!
+    </h1>
+
+    <p class="text">
+      Satu tahun penuh cerita, tawa, air mata,
+      kebahagiaan, dan banyak hal yang sudah
+      kita lewati bersama.
+
+      <br><br>
+
+      Semoga masih ada banyak tahun berikutnya
+      yang bisa kita rayakan berdua. 🤍
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      tap &lt;3
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 5 : FOTO PORTRAIT ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <h1 class="title">
+      Our Little Memories ♡
+    </h1>
+
+    <div class="gallery">
+
+      <img src="foto1.jpg" alt="Foto kenangan 1">
+
+      <img src="foto2.jpg" alt="Foto kenangan 2">
+
+      <img src="foto3.jpg" alt="Foto kenangan 3">
+
+      <img src="foto4.jpg" alt="Foto kenangan 4">
+
+    </div>
+
+    <p class="gallery-hint">
+      ← Geser untuk melihat foto lainnya →
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      ♡
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 6 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="amplop.gif" class="envelope-img">
+
+    <p class="text">
+      There's something I want to tell you.
+    </p>
+
+    <button class="btn" onclick="nextPage()">
+      open
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 7 ================= -->
+
+<div class="page">
+
+  <div class="birthday-letter">
+
+    <h1 class="final-title">
+
+      🎀 HAPPY 1ST ANNIVERSARY 🎀
+
+      <br>
+
+      SAYANGGG
+
+      <br>
+
+      ₍˶ᵔ ᵕ ᵔ˶₎♡
+
+    </h1>
+
+    <div class="letter-content">
+
+      <p id="typing-text"></p>
+
+    </div>
+
+    <br>
+
+    <button class="btn" onclick="nextPage()">
+      ♡
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- ================= PAGE 8 ================= -->
+
+<div class="page">
+
+  <div class="card">
+
+    <img src="icon3.gif" class="character-img">
+
+    <h1 class="title">
+      I LOVE YOU SAYANGG ♡
+
+    </h1>
+
+    <p class="text">
+
+      Thank you for being my happiness,
+      my comfort,
+      and my favorite person.
+
+    </p>
+
+  </div>
+
+</div>
+
+
+<script>
+
+
+/* ==========================================
+   PASSWORD SYSTEM
+========================================== */
+
+const correctPassword = "010126";
+
+function checkPassword(){
+
+  const input =
+    document.getElementById("passwordInput");
+
+  const error =
+    document.getElementById("passwordError");
+
+  if(input.value === correctPassword){
+
+    error.innerText = "";
+
+    pages[current].classList.remove("active");
+
+    current = 1;
+
+    pages[current].classList.add("active");
+
+  }else{
+
+    error.innerText =
+      "Password salah sayang, coba lagi yaa 💗";
+
+    input.value = "";
+
+    input.focus();
+
+  }
+
+}
+
+
+/* ENTER UNTUK PASSWORD */
+
+document.getElementById("passwordInput")
+.addEventListener("keydown",function(event){
+
+  if(event.key === "Enter"){
+
+    checkPassword();
+
+  }
+
+});
+
+
+/* ==========================================
+   MUSIC
+========================================== */
+
+const bgMusic =
+  document.getElementById("bgMusic");
+
+const musicButton =
+  document.getElementById("musicButton");
+
+let musicPlaying = false;
+
+
+/* ==========================================
+   START EXPERIENCE
+========================================== */
+
+function startExperience(){
+
+  /*
+    Musik dimulai setelah user
+    menekan tombol pertama.
+  */
+
+  bgMusic.volume = 0.5;
+
+  bgMusic.play()
+    .then(() => {
+
+      musicPlaying = true;
+
+      musicButton.innerHTML = "🎵";
+
+      musicButton.classList.add("playing");
+
+    })
+    .catch((error) => {
+
+      console.log(
+        "Musik tidak dapat diputar:",
+        error
+      );
+
+    });
+
+  nextPage();
+
+}
+
+
+/* ==========================================
+   TOGGLE MUSIC
+========================================== */
+
+function toggleMusic(){
+
+  if(bgMusic.paused){
+
+    bgMusic.play()
+      .then(() => {
+
+        musicPlaying = true;
+
+        musicButton.innerHTML = "🎵";
+
+        musicButton.classList.add("playing");
+
+      })
+      .catch((error) => {
+
+        console.log(
+          "Musik gagal diputar:",
+          error
+        );
+
+      });
+
+  }else{
+
+    bgMusic.pause();
+
+    musicPlaying = false;
+
+    musicButton.innerHTML = "🔇";
+
+    musicButton.classList.remove("playing");
+
+  }
+
+}
+
+
+/* ==========================================
+   ANNIVERSARY MESSAGE
+========================================== */
+
+const birthdayMessage = `Happy anniversary yang pertama sayangg 🤍
+
+Nggak kerasa ya, kita sudah sampai di titik ini. Satu tahun bukan waktu yang sebentar. Banyak hal yang sudah kita lewati bersama, mulai dari hal-hal kecil yang bikin bahagia, cerita random, ketawa bareng, sampai masalah-masalah yang kadang bikin kita sama-sama capek.
+
+Aku cuma mau bilang makasih banyak yaa. Makasih karena sampai sekarang kamu masih ada di sini, masih mau sama aku, masih mau menghadapi segala sifat dan tingkah aku yang kadang mungkin bikin kamu bingung sendiri.
+
+Aku tahu aku masih banyak kurangnya, masih sering egois, gampang ngambek, marah karena hal kecil, dan terkadang belum bisa mengerti perasaan kamu dengan baik. Maaf ya sayang kalau selama ini aku sering bikin kamu ngerasa capek atau kurang dihargai. Aku nggak pernah bermaksud bikin kamu ngerasa begitu. Aku juga masih belajar buat jadi pasangan yang lebih baik buat kamu.
+
+Aku mau kita sama-sama berubah, bukan karena terpaksa, tapi karena kita memang ingin mempertahankan hubungan ini. Aku nggak minta hubungan kita selalu berjalan mulus, karena aku tahu pasti bakal ada masalah lagi nantinya. Tapi aku berharap kalau ada apa-apa kita bisa obrolin baik-baik, nggak saling diam, nggak saling menyakiti.
+
+Aku masih mau banyak cerita sama kamu, masih mau ketawa bareng kamu, masih mau ngerayain banyak hal bareng kamu, dan masih mau punya banyak kenangan yang nantinya bisa kita ingat lagi.
+
+Semoga di tahun-tahun berikutnya kita masih jadi kita yang saling memilih. Jangan capek ya sama aku.
+
+Sekali lagi, happy anniversary yang pertama sayangg. Makasih udah jadi bagian dari cerita aku selama ini. Semoga kita bisa terus bersama, melewati lebih banyak tahun, menciptakan lebih banyak cerita, dan tetap saling menggenggam satu sama lain.
+
+I love you, always and forever. 🤍🤍`;
+
+
+/* ==========================================
+   TYPING EFFECT
+========================================== */
+
+let typingStarted = false;
+
+function startTyping(){
+
+  if(typingStarted) return;
+
+  typingStarted = true;
+
+  const target =
+    document.getElementById("typing-text");
+
+  let i = 0;
+
+  function type(){
+
+    if(i < birthdayMessage.length){
+
+      target.innerHTML =
+        birthdayMessage.substring(0,i+1) +
+        '<span class="cursor">|</span>';
+
+      i++;
+
+      setTimeout(type,20);
+
+    }else{
+
+      target.innerHTML = birthdayMessage;
+
+    }
+
+  }
+
+  type();
+
+}
+
+
+/* ==========================================
+   PAGE SYSTEM
+========================================== */
+
+let current = 0;
+
+const pages =
+  document.querySelectorAll(".page");
+
+
+function nextPage(){
+
+  pages[current].classList.remove("active");
+
+  current++;
+
+  if(current >= pages.length){
+
+    current = pages.length - 1;
+
+  }
+
+  pages[current].classList.add("active");
+
+  /*
+    Page 7 = index 7
+    Menjalankan typing effect
+  */
+
+  if(current === 7){
+
+    setTimeout(
+      startTyping,
+      500
+    );
+
+  }
+
+  /*
+    Setiap pindah halaman,
+    posisi kembali ke bagian atas.
+  */
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* ==========================================
+   FLOATING HEARTS
+========================================== */
+
+const emojis = [
+  "💗",
+  "🎀",
+  "🌹"
+];
+
+
+setInterval(()=>{
+
+  const heart =
+    document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML =
+    emojis[
+      Math.floor(
+        Math.random() *
+        emojis.length
+      )
+    ];
+
+  heart.style.left =
+    Math.random()*100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random()*20) + "px";
+
+  heart.style.animationDuration =
+    (4 + Math.random()*4) + "s";
+
+  document
+    .querySelector(".hearts")
+    .appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },8000);
+
+},300);
+
+
+</script>
+
+</body>
+</html>
